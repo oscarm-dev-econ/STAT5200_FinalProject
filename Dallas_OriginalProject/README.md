@@ -1,8 +1,6 @@
 # Dallas Immigration Enforcement and Crime Reporting
 
-Python replication code for the Dallas police incident-reporting analysis, with police-beat and census-tract specifications and an additional arrests extension.
-
-This README gives the **download, installation, and execution order** needed to regenerate the available manuscript's tables and figures. It follows the 25-page version of the Dallas manuscript with **Table 1, Figure A1, Table 2, and Figures A2–A13**. Additional robustness and arrests scripts appear afterward. **The current script settings do not exactly match every manuscript note**; see [Reproducibility differences](#8-important-reproducibility-differences).
+Python replication code for the Dallas police incident-reporting analysis, with police-beat and census-tract specifications and an additional arrests extension. This README gives the **download, installation, and execution order** needed to regenerate the available manuscript's tables and figures. 
 
 ## 1. Download the required data automatically
 
