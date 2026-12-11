@@ -423,25 +423,6 @@ python code/arrests/models/estimate_incident_level_did.py
 
 These are **additional analyses**, not numbered outputs in the available 25-page manuscript. Their figures and tables can be added to a future appendix if desired.
 
-## 8. Important reproducibility differences
-
-The following issues were identified by checking the **uploaded code** against the **available manuscript**. Address them before claiming a complete exact reproduction:
-
-1. **Analysis window differs.** The manuscript's Table 1 note states **2015Q3–2019Q4**. The currently uploaded beat and tract panel-construction scripts instead select **2015Q4–2018Q4**. The reported Table 1 sample size of **10,166** is consistent with a balanced panel of **391 tracts × 2 ethnicity groups × 13 quarters**, i.e., the shorter 2015Q4–2018Q4 window, not 2015Q3–2019Q4. Some appendix plots also use the shorter period. Before claiming an exact reproduction, identify which window generated the submitted estimates and make the manuscript note and scripts agree; changing dates without checking sample sizes will not necessarily reproduce the table.
-2. **Tract treatment-date settings differ.** `build_tract_quarter_panel.py` assigns `policy_date` several times; its **last active assignment is 2018-04-01**, overriding earlier 2017 dates. `code/incidents/models/tracts/estimate_baseline_did.py` also currently defines `post` using **2018-04-01**, whereas the manuscript's Table 1 defines treatment beginning **2017Q1**, and the tract event-study uses **2017Q1**. The same period indicator must be used throughout a definitive run. In particular, update the tract builder and tract baseline model consistently if the goal is the published 2017Q1 specification.
-3. **Beat construction uses another date.** The beat panel builder contains a `2017-02-20` policy-date setting; the beat baseline DiD independently assigns post status from `2017-01-01`. This difference should be documented when interpreting the generated post variables.
-4. **Classification dependencies must be supplied.** `offincident_classification.py` and `serious_subgroup_classification.py` are not included in the 38 uploaded analysis scripts. Without these, core cleaning/subgroup commands will fail. Include the exact files used for the paper.
-5. **Outputs can overwrite one another.** Two serious-subgroup scripts share filenames; preserve one set before running the other or change their output names.
-6. **Census API keys must be secured.** Three population-rate scripts include a hard-coded key. Remove/rotate it and load an authorized key from the local environment before publishing these scripts.
-7. **Live-source changes may affect results.** Police incidents, arrests, the City GIS lookup, and ACS API responses are externally hosted and can change or be revised. The download script has only been integration-tested against simulated responses; the complete reorganized pipeline has not been run against real Dallas files, so the full pipeline is not yet execution-verified.
-8. **Figure A13 is assembled from two PDFs.** The missingness script does not automatically generate the final composite figure.
-
-## 9. Sharing the repository
-
-Publish the **Python scripts, the downloader, the README, requirements.txt, .gitignore, and reproducible figures/tables**. The raw incident file is very large and may contain sensitive information, so avoid committing raw downloads, processed person/incident-level exports, virtual environments, or private API keys. Keep these locally and explain where to obtain the original data.
-
-A **ready-to-use `.gitignore`** is included with this package. It ignores the downloaded incident CSV, generated tabular microdata, Census shapefile components, temporary files, and local `.venv/` folder. You can commit the empty directory placeholders such as `data/.gitkeep` if needed. Make sure the original classification Python files are committed under `code/shared/`, since those are necessary to reconstruct the panel.
-
 ## Data sources
 
 - [Dallas Open Data, Police Incidents](https://www.dallasopendata.com/Public-Safety/Police-Incidents/qv6i-rri7)
