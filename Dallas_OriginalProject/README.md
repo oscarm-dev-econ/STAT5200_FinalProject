@@ -383,8 +383,6 @@ These are **beat-based robustness/comparison** specifications; the manuscript's 
 | `analyze_rate_dispersion_and_sensitivity.py` | Examines rate dispersion, small-population sensitivity, population thresholds, and alternative rate/count estimates; saves robustness plots. |
 | `estimate_uncollapsed_rows_did.py` | Rebuilds tract-quarter outcomes by counting every retained row rather than unique incident numbers, then estimates DiD and reports duplicate-row diagnostics. |
 
-**Warning about overwrite conflicts:** `estimate_serious_subgroups_rule_based.py` and `estimate_serious_subgroups_classified.py` currently write to the **same** filenames, including `data/dallas_police_incidents_tract_quarter_serious_subgroups.csv` and `outputs/did_serious_subgroups_results.csv`. Running the second overwrites the first. Rename those output paths if you want to retain both sets of results.
-
 ### Arrests data preparation and diagnostics
 
 Run the downloader if the original arrest CSV has not already been saved:
@@ -420,8 +418,6 @@ python code/arrests/models/estimate_incident_level_did.py
 | `compare_arrestee_share_by_reporter_ethnicity.py` | Compares Hispanic arrestee shares across incidents reported by Hispanic and non-Hispanic complainants. |
 | `estimate_arrestee_level_did.py` | Fits a DiD for Hispanic arrestee classification among linked arrests, with inference at the incident level. |
 | `estimate_incident_level_did.py` | Aggregates multiple arrests into an incident-level outcome and estimates the linked-incident DiD. |
-
-These are **additional analyses**, not numbered outputs in the available 25-page manuscript. Their figures and tables can be added to a future appendix if desired.
 
 ## Data sources
 
